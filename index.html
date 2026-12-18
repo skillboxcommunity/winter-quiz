@@ -436,7 +436,7 @@ window.winterQuizAssets = {"assets/heroes/ebenezer.webp":"data:image/webp;base64
       "text": "Вас зовут на вечеринку. Из знакомых там только тот, кто позвал. Пойдёте?",
       "options": [
         "Останусь дома. Мы с пижамой уже договорились.",
-        "Возьму с собой друга. Вдвоём спокойнее.",
+        "Пойду. Там же будет свой человек — с ним спокойнее.",
         "Пойду знакомиться. Начну с того, кто в одиночку подпирает ёлку.",
         "Загляну на час. На вечер у меня ещё три дела."
       ]
@@ -910,8 +910,8 @@ window.winterQuizAssets = {"assets/heroes/ebenezer.webp":"data:image/webp;base64
     if (leaders.length === 2 && leaders.includes(olaf)) {
       const other = leaders.find(candidate => candidate !== olaf).hero;
       if (other.id === 'santa') return other;
-      // Распределение дел и либо короткий визит / визит с другом,
-      // либо вечер дома и второе какао для замёрзшего человека.
+      // Дела поделили, на вечеринку идут на час или потому, что там есть свой человек.
+      // При том же распределении дел подходит и вечер дома со вторым какао для замёрзшего.
       if (other.id === 'harry' && answers[3] === 1 &&
           ([2, 4].includes(answers[0]) || (answers[0] === 1 && answers[8] === 2))) {
         return other;
